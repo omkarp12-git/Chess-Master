@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chess Master</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">♟ CHESS MASTER</div>
+      <div class="header-actions">
+        <button id="newGameBtn" class="btn btn-primary">New Game</button>
+        <button id="undoBtn" class="btn btn-secondary">Undo</button>
+        <button id="flipBtn" class="btn btn-secondary">Flip Board</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Left: Player Black -->
+      <aside class="player-panel player-black">
+        <div class="player-info">
+          <div class="player-avatar">♚</div>
+          <div class="player-details">
+            <div class="player-name">BLACK</div>
+            <div class="player-score" id="blackScore">0</div>
+          </div>
+        </div>
+        <div class="captured-pieces" id="capturedByBlack"></div>
+        <div class="timer" id="blackTimer">10:00</div>
+      </aside>
+
+      <!-- Center: Board -->
+      <div class="board-container">
+        <div class="board-wrap">
+          <div class="board-coords-left" id="coordsLeft"></div>
+          <div>
+            <div id="chessboard" class="chessboard"></div>
+            <div class="board-coords-bottom" id="coordsBottom"></div>
+          </div>
+        </div>
+        <div class="status-bar">
+          <span id="statusMsg">White's turn to move</span>
+        </div>
+        <div id="moveHistory" class="move-history">
+          <div class="move-history-title">Move History</div>
+          <div id="moveList" class="move-list"></div>
+        </div>
+      </div>
+
+      <!-- Right: Player White -->
+      <aside class="player-panel player-white">
+        <div class="player-info">
+          <div class="player-avatar">♔</div>
+          <div class="player-details">
+            <div class="player-name">WHITE</div>
+            <div class="player-score" id="whiteScore">0</div>
+          </div>
+        </div>
+        <div class="captured-pieces" id="capturedByWhite"></div>
+        <div class="timer" id="whiteTimer">10:00</div>
+      </aside>
+    </main>
+
+    <!-- Promotion Modal -->
+    <div id="promotionModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Promote Pawn</h3>
+        <div class="promotion-choices" id="promotionChoices"></div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameOverModal" class="modal hidden">
+      <div class="modal-content game-over-content">
+        <div class="game-over-icon" id="gameOverIcon">♛</div>
+        <h2 id="gameOverTitle">Checkmate!</h2>
+        <p id="gameOverMsg">White wins!</p>
+        <button class="btn btn-primary" onclick="document.getElementById('gameOverModal').classList.add('hidden'); newGame();">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="chess.js"></script>
+</body>
+</html>
